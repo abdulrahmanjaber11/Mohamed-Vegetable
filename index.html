@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohamed Vegetable | فخر الخضروات</title>
+    <link rel="icon" href="OIP (1).webp">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <style>
+        :root {
+            --primary: #22c55e;
+            --accent: #fbbf24;
+            --dark-bg: #07090d;
+            --card-bg: #111827;
+        }
+
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background-color: var(--dark-bg);
+            color: #f3f4f6;
+            overflow-x: hidden;
+        }
+
+        /* تصميم الاسم الجديد الاحترافي */
+        .brand-name {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(to left, #22c55e, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(34, 197, 94, 0.4));
+            letter-spacing: -1px;
+        }
+
+        /* Nav Glassmorphism */
+        .navbar {
+            background: rgba(7, 9, 13, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(34, 197, 94, 0.2);
+        }
+
+        /* Product Card Pro */
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 35px;
+            padding: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--primary);
+            box-shadow: 0 25px 50px -12px rgba(34, 197, 94, 0.25);
+        }
+
+        .img-box {
+            border-radius: 25px;
+            overflow: hidden;
+            height: 190px;
+            margin-bottom: 15px;
+        }
+
+        .img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+
+        /* Social Icons */
+        .social-btn {
+            width: 60px;
+            height: 60px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 22px;
+            font-size: 26px;
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+            transition: 0.4s;
+        }
+
+        .social-btn:hover {
+            transform: translateY(-8px) scale(1.1);
+            color: white;
+        }
+
+        .whatsapp:hover { background: #25d366; }
+        .instagram:hover { background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); }
+        .facebook:hover { background: #1877f2; }
+        .tiktok:hover { background: #000; border: 1px solid white; }
+
+        .add-btn {
+            background: linear-gradient(90deg, #22c55e, #16a34a);
+            border-radius: 18px;
+            padding: 12px;
+            font-weight: 900;
+            transition: 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand flex items-center gap-2" href="#">
+                <span class="brand-name">MOHAMED VEGETABLE</span>
+            </a>
+            <button onclick="toggleCart()" class="relative p-3 bg-white/5 rounded-2xl hover:bg-green-500 transition-all">
+                <i class="fas fa-shopping-basket text-xl text-white"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-yellow-500 text-black text-[10px] font-bold h-6 w-6 rounded-full flex items-center justify-center animate-bounce border-2 border-black">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="py-24 text-center">
+        <div class="container">
+            <h1 class="text-6xl md:text-8xl font-black mb-4 animate__animated animate__zoomIn">MOHAMED<br><span class="text-green-500">Al-Dahoudi</span></h1><span class="text-green-500"></span>
+            <p class="text-gray-400 text-xl max-w-2xl mx-auto mb-10">📍 العنوان: غزة شارع الصناعة مقابل بناشر دياب</p>
+            <div class="flex flex-wrap justify-center gap-3">
+                <span class="bg-white/5 px-5 py-2 rounded-full border border-white/10 text-xs font-bold text-yellow-500">📍 شارع الصناعة - غزة</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container pb-24">
+        <div class="row g-4" id="products-grid">
+            </div>
+    </div>
+
+    <div id="cart-sidebar" class="fixed top-0 right-[-100%] w-full md:w-[420px] h-full bg-[#0d1117] p-8 shadow-2xl transition-all duration-500 z-[2000]">
+        <div class="flex justify-between items-center mb-10 border-b border-white/10 pb-5">
+            <h2 class="text-2xl font-black text-green-500">طلبياتك المختارة</h2>
+            <button onclick="toggleCart()" class="text-4xl text-gray-500 hover:text-white">&times;</button>
+        </div>
+        <div id="cart-items" class="h-[60vh] overflow-y-auto space-y-4"></div>
+        <div class="absolute bottom-10 left-8 right-8">
+            <div class="flex justify-between text-2xl font-black mb-6 text-yellow-500">
+                <span>المجموع:</span>
+                <span id="cart-total">0 ₪</span>
+            </div>
+            <button onclick="checkout()" class="w-full bg-green-500 text-white py-4 rounded-2xl font-black text-xl hover:bg-green-400 transition">
+                تأكيد الطلب عبر واتساب
+            </button>
+        </div>
+    </div>
+
+    <footer class="bg-black py-20 border-t border-green-900/30">
+        <div class="container text-center">
+            <h2 class="brand-name mb-8">MOHAMED VEGETABLE</h2>
+            <p class="text-gray-500 mb-10 text-lg italic">خيارك الأول للجودة في قطاع غزة</p>
+            
+            <div class="flex justify-center flex-wrap gap-4 mb-16">
+                <a href="https://wa.me/970593940059" target="_blank" class="social-btn whatsapp"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.instagram.com/mhmd211149/" target="_blank" class="social-btn instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/mhoammad.10" target="_blank" class="social-btn facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" target="_blank" class="social-btn tiktok"><i class="fab fa-tiktok"></i></a>
+            </div>
+            
+            <p class="text-gray-700 text-sm font-bold">© 2026 MOHAMED VEGETABLE. كل الحقوق محفوظة.</p>
+              <h2 class="brand-name mb-8">Web Developer: Engineer Abdulrahman Jaber</h2>
+        </div>
+    </footer>
+
+    <script>
+const products = [
+            { id: 1, name: "بندورة فاخرة", price: 10, img: "https://images.pexels.com/photos/533280/pexels-photo-533280.jpeg" },
+            { id: 2, name: "خيار بلدي", price: 13, img: "https://images.pexels.com/photos/2329440/pexels-photo-2329440.jpeg" },
+            { id: 3, name: "بطاطا حمراء", price: 5, img: "https://images.pexels.com/photos/2286776/pexels-photo-2286776.jpeg" },
+            { id: 4, name: "باذنجان ", price: 8, img: "1211.webp" },
+            { id: 5, name: "فلفل رومي", price: 20, img: "https://images.pexels.com/photos/594137/pexels-photo-594137.jpeg" },
+            { id: 6, name: "بصل ناشف", price: 5, img: "https://images.pexels.com/photos/4197444/pexels-photo-4197444.jpeg" },
+            { id: 7, name: "موز بلدي", price: 12, img: "https://images.pexels.com/photos/1093038/pexels-photo-1093038.jpeg" },
+            { id: 8, name: "ليمون منعش", price: 8, img: "https://images.pexels.com/photos/1414110/pexels-photo-1414110.jpeg" },
+            { id: 9, name: "ثوم ", price: 2, img: "OIP (2).webp" },
+            { id: 10, name: "تفاح ", price: 12, img: "https://images.pexels.com/photos/102104/pexels-photo-102104.jpeg" },
+            { id: 11, name: "برتقال", price: 8, img: "OIP (3).webp" },
+            { id: 12, name: "أفوكادو", price: 15, img: "OIP (5).webp" },
+            { id: 13, name: "خيار", price: 18, img: "OIP (6).webp" },
+            { id: 14, name: "بقدونس", price: 25, img: "OIP (8).webp" },
+            { id: 15, name: "فلفل أخضر", price: 22, img: "OIP (9).webp" },
+            { id: 16, name: "كوسا", price: 10, img: "OIP (10).webp" },
+            { id: 17, name: "جزر طازج", price: 6, img: "OIP (7).webp" },
+            { id: 18, name: "بصل اخضر", price: 4, img: "OIP (11).webp" }
+        ];
+
+        let cart = [];
+
+function render() {
+            const grid = document.getElementById('products-grid');
+            grid.innerHTML = products.map(p => `
+                <div class="col-6 col-lg-3">
+                    <div class="product-card h-full flex flex-col">
+                        <div class="img-box">
+                            <img src="${p.img}" alt="${p.name}">
+                        </div>
+                        <h3 class="font-bold text-lg mb-1">${p.name}</h3>
+                        <button onclick="addToCart(this, ${p.id})" class="add-btn text-white text-sm">
+                            أضف للسلة <i class="fas fa-plus ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToCart(btn, id) {
+            const product = products.find(p => p.id === id);
+            cart.push(product);
+            
+            const originalHTML = btn.innerHTML;
+            btn.innerHTML = "تم النقل إلى سلتك ✅";
+            btn.style.background = "#fbbf24";
+            btn.style.color = "#000";
+            
+            setTimeout(() => {
+                btn.innerHTML = originalHTML;
+                btn.style.background = "linear-gradient(90deg, #22c55e, #16a34a)";
+                btn.style.color = "#fff";
+            }, 1000);
+
+            updateCart();
+        }
+
+function updateCart() {
+            document.getElementById('cart-count').innerText = cart.length;
+            const itemsDiv = document.getElementById('cart-items');
+            itemsDiv.innerHTML = cart.map((item, index) => `
+                <div class="flex items-center justify-between bg-white/5 p-4 rounded-3xl">
+                    <div class="flex items-center gap-3">
+                        <img src="${item.img}" class="w-12 h-12 rounded-xl object-cover">
+                        <div>
+                            <p class="font-bold text-xs">${item.name}</p>
+                        </div>
+                    </div>
+                    <button onclick="removeItem(${index})" class="text-red-500"><i class="fas fa-trash"></i></button>
+                </div>
+            `).join('');
+            
+            document.getElementById('cart-total').innerText = '';
+        }
+
+        function toggleCart() {
+            const sidebar = document.getElementById('cart-sidebar');
+            sidebar.style.right = sidebar.style.right === '0px' ? '-100%' : '0px';
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            updateCart();
+        }
+
+function checkout() {
+            if(cart.length === 0) return alert('السلة فارغة!');
+            let msg = "طلب جديد من Mohamed Vegetable:%0A";
+            cart.forEach(i => msg += `• ${i.name}%0A`);
+            msg += `%0Aشكراً لثقتكم بنا`;
+            window.open(`https://wa.me/970593940059?text=${msg}`);
+        }
+
+        render();
+    </script>
+</body>
+</html>
